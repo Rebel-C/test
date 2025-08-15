@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: nginx-app
+data:
+  nginx.conf: |
+    events {
+      worker_connections 1024;
+    }
+    http {
+      server {
+        listen 80;
+        server_name localhost;
+
+        location / {
+          root /usr/share/nginx/html;
+          index index.html;
+          try_files $uri $uri/ =404;
+        }
+
+        # Exemplo de resposta personalizada
+        location /version {
+          return 200 "Nginx App v1.0 - Running on Kubernetes\n";
+          add_header Content-Type text/plain;
+        }
+      }
+    }
